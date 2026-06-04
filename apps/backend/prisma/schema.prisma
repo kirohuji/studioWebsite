@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── 公司信息 ───
+model Company {
+  id        Int      @id @default(autoincrement())
+  name      String   // 公司全称
+  nameEn    String   // 英文名称
+  shortDesc String   // 简短描述
+  address   String   // 公司地址
+  email     String   // 电子邮箱
+  icp       String?  // 备案号
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─── 项目/产品 ───
+model Project {
+  id            Int      @id @default(autoincrement())
+  name          String   // 产品名称
+  nameEn        String   // 英文名称
+  tagline       String   // 一句话描述
+  description   String   // 详细描述
+  logoUrl       String?  // Logo URL
+  supportUrl    String?  // Support URL
+  marketingUrl  String?  // Marketing URL
+  appStoreUrl   String?  // App Store URL
+  googlePlayUrl String?  // Google Play URL
+  githubUrl     String?  // GitHub URL
+  siteUrl       String?  // 官网地址
+  tags          String[] // 特性标签，如 ["AI 口语纠错", "Chunk 学习法"]
+  platform      String[] // 支持平台，如 ["iOS", "Android"]
+  sortOrder     Int      @default(0)
+  published     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ─── 服务能力 ───
+model Service {
+  id          Int      @id @default(autoincrement())
+  title       String   // 服务标题
+  description String   // 服务描述
+  iconName    String?  // 图标名称 (lucide)
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ─── 团队成员 ───
+model TeamMember {
+  id          Int      @id @default(autoincrement())
+  name        String   // 姓名
+  role        String   // 角色
+  description String   // 描述
+  avatarUrl   String?  // 头像 URL
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

@@ -1,0 +1,55 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: yingyuda-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-yingyuda}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-yingyuda}
+      POSTGRES_DB: ${POSTGRES_DB:-yingyuda}
+    ports:
+      - "6432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-yingyuda} -d ${POSTGRES_DB:-yingyuda}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+    container_name: yingyuda-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      BACKEND_PORT: 3001
+      DATABASE_URL: postgresql://${POSTGRES_USER:-yingyuda}:${POSTGRES_PASSWORD:-yingyuda}@db:5432/${POSTGRES_DB:-yingyuda}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx.Dockerfile
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+        VITE_API_BASE_URL: /api
+    container_name: yingyuda-nginx
+    restart: unless-stopped
+    depends_on:
+      - backend
+    volumes:
+      - ${SSL_DEPLOY:-./ssl}:/etc/nginx/ssl:ro
+    ports:
+      - "8443:443"
+      - "8080:80"
+
+volumes:
+  postgres_data:

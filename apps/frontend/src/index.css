@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── 品牌色 ── */
+    --brand-navy: 222 47% 11%;
+    --brand-navy-light: 222 47% 16%;
+    --brand-coral: 7 100% 63.5%;
+    --brand-coral-hover: 7 100% 68.6%;
+
+    /* ── 中性色 ── */
+    --brand-text: 222 20% 18%;
+    --brand-text-secondary: 215 16% 47%;
+    --brand-text-tertiary: 215 16% 60%;
+    --brand-border: 220 13% 91%;
+    --brand-page-bg: 0 0% 98%;
+    --brand-card-bg: 0 0% 100%;
+
+    /* ── shadcn/ui 映射 ── */
+    --background: var(--brand-page-bg);
+    --foreground: var(--brand-text);
+    --card: var(--brand-card-bg);
+    --card-foreground: var(--brand-text);
+    --popover: var(--brand-card-bg);
+    --popover-foreground: var(--brand-text);
+    --primary: var(--brand-navy);
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: var(--brand-text);
+    --muted: 210 40% 96%;
+    --muted-foreground: var(--brand-text-secondary);
+    --accent: 210 40% 96%;
+    --accent-foreground: var(--brand-text);
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--brand-border);
+    --input: var(--brand-border);
+    --ring: var(--brand-navy);
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
