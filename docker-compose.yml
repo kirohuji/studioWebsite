@@ -1,22 +1,28 @@
 services:
-  db:
-    image: postgres:16-alpine
-    container_name: yingyuda-db
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-yingyuda}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-yingyuda}
-      POSTGRES_DB: ${POSTGRES_DB:-yingyuda}
-    ports:
-      - "6432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-yingyuda} -d ${POSTGRES_DB:-yingyuda}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+  # ─── PostgreSQL 容器（生产部署用） ───
+  # 本地开发使用已有的 PostgreSQL 实例，无需启动此服务
+  # 生产部署时取消注释即可
+  # db:
+  #   image: postgres:16-alpine
+  #   container_name: yingyuda-db
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_USER: ${POSTGRES_USER:-yingyuda}
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-yingyuda}
+  #     POSTGRES_DB: ${POSTGRES_DB:-yingyuda}
+  #   ports:
+  #     - "6432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-yingyuda} -d ${POSTGRES_DB:-yingyuda}"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
 
+  # ── 后端 ──
+  # 本地开发: pnpm --filter @yingyuda/backend dev（自动读取 apps/backend/.env，端口 3101）
+  # 生产部署时取消上方 db 服务的注释，并将 DATABASE_URL 中的 host 改为 db
   backend:
     build:
       context: .
@@ -27,12 +33,11 @@ services:
     restart: unless-stopped
     environment:
       NODE_ENV: production
-      BACKEND_PORT: 3001
-      DATABASE_URL: postgresql://${POSTGRES_USER:-yingyuda}:${POSTGRES_PASSWORD:-yingyuda}@db:5432/${POSTGRES_DB:-yingyuda}
-      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
-    depends_on:
-      db:
-        condition: service_healthy
+      BACKEND_PORT: 3101
+      DATABASE_URL: ${DATABASE_URL:-postgresql://echoon2:echoon2@host.docker.internal:5432/yingyuda}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5273}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   nginx:
     build:
@@ -51,5 +56,5 @@ services:
       - "8443:443"
       - "8080:80"
 
-volumes:
-  postgres_data:
+# volumes:
+#   postgres_data:

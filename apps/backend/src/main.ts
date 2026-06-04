@@ -18,7 +18,7 @@ async function bootstrap() {
   app.useGlobalInterceptors(new TransformInterceptor());
   app.useGlobalFilters(new AllExceptionsFilter());
 
-  const port = process.env.BACKEND_PORT || 3001;
+  const port = process.env.BACKEND_PORT || 3101;
   await app.listen(port);
   console.log(`🚀 Backend running on http://localhost:${port}`);
 }

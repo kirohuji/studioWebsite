@@ -11,11 +11,11 @@ export default defineConfig(({ mode }) => {
       alias: { '@': path.resolve(__dirname, './src') },
     },
     server: {
-      port: 5173,
+      port: 5273,
       host: '0.0.0.0',
       proxy: {
         '/api': {
-          target: env.VITE_DEV_PROXY_TARGET || 'http://localhost:3001',
+          target: env.VITE_DEV_PROXY_TARGET || 'http://localhost:3101',
           changeOrigin: true,
         },
       },
