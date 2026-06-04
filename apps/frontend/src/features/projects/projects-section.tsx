@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'motion/react'
 import { ExternalLink, Github } from 'lucide-react'
-import { Separator } from '@/components/ui/separator'
+import { MagicCard } from '@/components/ui/magic-card'
+import { NoiseTexture } from '@/components/ui/noise-texture'
 import type { Project } from '@/lib/api'
 
 function Reveal({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -10,9 +11,9 @@ function Reveal({ children, className, delay = 0 }: { children: React.ReactNode;
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: 30 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+      transition={{ duration: 0.5, delay, ease: 'easeOut' }}
       className={className}
     >
       {children}
@@ -26,92 +27,83 @@ interface ProjectsSectionProps {
 
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
   return (
-    <section id="projects" className="px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28 lg:pb-36">
+    <section id="projects" className="relative px-4 sm:px-6 lg:px-8 py-20 sm:py-28 overflow-hidden">
+      <NoiseTexture frequency={0.6} octaves={3} slope={0.08} noiseOpacity={0.15} className="opacity-[0.012]" />
       <div className="max-w-6xl mx-auto">
         <Reveal>
-          <div>
-            <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider mb-3">
+          <div className="text-center mb-14">
+            <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-3">
               旗下作品
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight mb-10">
-              我们的
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent"> 产品</span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              我们的<span className="text-primary"> 产品</span>
             </h2>
+          </div>
 
-            <div className="grid lg:grid-cols-2 gap-8">
-              {projects.map((project) => (
-                <div
-                  key={project.id}
-                  className="rounded-2xl border border-border/60 bg-card shadow-[0_4px_32px_rgba(0,0,0,0.04)] p-8 flex flex-col"
-                >
-                  <div className="flex items-center gap-4 mb-5">
-                    <div className="size-14 rounded-2xl bg-primary/[0.07] flex items-center justify-center shrink-0">
-                      <span className="text-xl font-bold text-primary">
-                        {project.name.charAt(0)}
-                      </span>
-                    </div>
-                    <div>
-                      <div className="text-base font-bold text-foreground">
-                        {project.name} <span className="font-normal text-muted-foreground">{project.nameEn}</span>
-                      </div>
-                      <div className="text-xs text-muted-foreground">{project.tagline}</div>
-                    </div>
+          <div className="grid lg:grid-cols-2 gap-6">
+            {projects.map((project) => (
+              <MagicCard
+                key={project.id}
+                mode="gradient"
+                gradientSize={280}
+                gradientColor="hsl(212, 100%, 18.6%)"
+                gradientOpacity={0.04}
+                className="p-6 sm:p-8 flex flex-col cursor-default rounded-xl border border-border/50"
+              >
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="size-12 rounded-xl bg-primary/[0.08] flex items-center justify-center shrink-0 text-lg font-bold text-primary">
+                    {project.name.charAt(0)}
                   </div>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center rounded-full bg-muted/40 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-4">
-                    {project.platform.join(' · ')}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-4">
-                    {project.marketingUrl && (
-                      <a
-                        href={project.marketingUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[11px] font-medium text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        Marketing URL ↗
-                      </a>
-                    )}
-                    {project.supportUrl && (
-                      <a
-                        href={project.supportUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[11px] font-medium text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        Support URL ↗
-                      </a>
-                    )}
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[11px] font-medium text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        GitHub ↗
-                      </a>
-                    )}
+                  <div className="min-w-0">
+                    <h3 className="text-base font-semibold">
+                      {project.name}
+                      <span className="ml-1.5 text-sm font-normal text-muted-foreground">{project.nameEn}</span>
+                    </h3>
+                    <p className="text-sm text-primary mt-0.5">{project.tagline}</p>
                   </div>
                 </div>
-              ))}
-            </div>
+
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="inline-flex items-center rounded-full bg-muted/50 px-2.5 py-0.5 text-xs text-muted-foreground"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="text-xs text-muted-foreground mb-4">
+                  {project.platform.join(' · ')}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+                  {project.marketingUrl && (
+                    <a href={project.marketingUrl} target="_blank" rel="noopener noreferrer"
+                       className="text-primary hover:text-primary/80 transition-colors">
+                      Marketing ↗
+                    </a>
+                  )}
+                  {project.supportUrl && (
+                    <a href={project.supportUrl} target="_blank" rel="noopener noreferrer"
+                       className="text-primary hover:text-primary/80 transition-colors">
+                      Support ↗
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"
+                       className="text-muted-foreground hover:text-foreground transition-colors">
+                      GitHub ↗
+                    </a>
+                  )}
+                </div>
+              </MagicCard>
+            ))}
           </div>
         </Reveal>
       </div>

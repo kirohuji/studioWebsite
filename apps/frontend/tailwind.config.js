@@ -48,6 +48,12 @@ export default {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+      animation: {
+        'shiny-text': 'shiny-text 8s infinite',
+        'shimmer-slide': 'shimmer-slide var(--speed, 3s) ease-in-out infinite alternate',
+        'spin-around': 'spin-around calc(var(--speed, 3s) * 2) infinite linear',
+        'line-shadow': 'line-shadow 5s linear infinite',
+      },
     },
   },
   plugins: [],

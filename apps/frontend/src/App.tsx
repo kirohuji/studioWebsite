@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { HashRouter, Routes, Route } from 'react-router-dom'
+import { ThemeProvider } from 'next-themes'
 import { Toaster } from 'sonner'
 import { Separator } from '@/components/ui/separator'
 import { Header } from '@/layout/header'
@@ -88,6 +89,7 @@ export default function App() {
   return (
     <>
       <Toaster position="top-center" />
+      <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
       <HashRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -100,6 +102,7 @@ export default function App() {
           </Route>
         </Routes>
       </HashRouter>
+      </ThemeProvider>
     </>
   )
 }
